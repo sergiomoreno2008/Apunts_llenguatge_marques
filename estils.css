@@ -1,0 +1,715 @@
+/*
+    APUNTES DE REPASO — HTML + CSS
+    Basados en vuestro proyecto Strata y en los apuntes de clase.
+    Buscar con Ctrl + F los códigos de sección:
+    01 GENERAL       — selectores, box-sizing, tipografía, variables
+    02 NAVBAR        — fixed, flex, z-index, before, botones y hover
+    03 HERO          — relative, absolute, capas, imagen, degradado
+    04 TARJETAS      — flex: 1, cards, sombras, clases combinadas
+    05 MESSAGE       — autocenter, text-align, radial-gradient
+    06 PANEL         — borde degradado, badge, dos columnas
+    07 FROM FIELD    — ancho fijo, flex-shrink, separadores
+    08 EXTRAS        — grid, sticky, keyframes, listas, ellipsis, formulario
+    09 FOOTER        — distribución de elementos
+    10 RESPONSIVE    — @media, móvil/tablet, wrap, ocultar elementos
+    11 ERRORES       — lista rápida de comprobaciones
+
+    Las secciones 01–07 se basan principalmente en las primeras
+    654 líneas del CSS original; 09 toma el footer de la parte final.
+    Se simplifican valores y textos para practicar. No es el Strata original.
+    08 y algunos ejemplos de 01 proceden de los apuntes de clase.
+    Material de estudio: usar durante el examen solo si el profesor
+    autoriza expresamente estos apuntes preparados con ayuda de IA.
+*/
+
+/* ========== 01 GENERAL ========== */
+
+/* :root: variables globales. Se usan con var(--nombre). */
+:root {
+    --navH: 68px;
+    --oscuro: #191a1e;
+    --azul: #4d8bff;
+}
+
+/* * selecciona todos los elementos.
+   border-box: width incluye padding y borde, pero NO margin. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0; /* Quita el margen por defecto del navegador */
+    font-family: Arial, sans-serif;
+    /* En Strata: 'Plus Jakarta Sans', sans-serif.
+       Para usar fuentes locales: enlazar fonts.css con @font-face. */
+    font-weight: 400;
+    color: #292b30;
+    background: #fbfbfa;
+}
+
+a {
+    color: inherit; /* Hereda el color del padre */
+    text-decoration: none; /* Elimina el subrayado */
+}
+
+a:focus-visible, input:focus-visible, button:focus-visible {
+    outline: 2px solid var(--azul); /* Foco visible con teclado */
+    outline-offset: 4px; /* No ocupa espacio en el layout */
+}
+
+/* margin: espacio exterior; padding: espacio interior.
+   1 valor: todos los lados. 2: vertical horizontal.
+   4: arriba derecha abajo izquierda (sentido horario). */
+.container {
+    max-width: 1120px; /* Límite de ancho */
+    width: 100%; /* Se reduce si la pantalla es más pequeña */
+    margin: 0 auto; /* Centra el bloque horizontalmente */
+    padding: 0 30px;
+}
+
+main {
+    padding-top: var(--navH); /* Compensa la navbar fixed */
+}
+
+section, footer {
+    scroll-margin-top: var(--navH); /* Al navegar por #id no tapa el título */
+}
+
+/* ========== 02 NAVBAR ========== */
+
+.navbar {
+    position: fixed; /* Fuera del flujo normal: permanece al hacer scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Capa superior */
+    display: flex; /* Los hijos directos son los elementos flex */
+    justify-content: space-between; /* Reparte en el eje principal (fila) */
+    align-items: center; /* Centra en el eje transversal (vertical) */
+    height: var(--navH);
+    padding: 0 60px;
+    background-color: #fff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.nav-logo, .nav-links, .nav-search {
+    display: flex;
+    align-items: center;
+    gap: 14px; /* Separación entre hijos, sin añadir margen exterior */
+}
+
+.nav-logo {
+    gap: 8px;
+    font-size: 14px;
+    letter-spacing: 2px; /* Distancia entre letras */
+}
+
+.nav-logo .logo { /* Descendiente: .logo dentro de .nav-logo */
+    width: 24px;
+    height: 24px;
+    object-fit: contain; /* Conserva proporciones dentro de la caja */
+}
+
+.nav-links {
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #777e8b;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #000; /* hover = ratón encima */
+}
+
+.nav-search p:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #dedede;
+    border-radius: 25px;
+    font-size: 12px;
+    white-space: nowrap; /* Impide saltos de línea */
+}
+
+/* Pseudoelemento: crea un punto sin añadir otro span en el HTML.
+   content es necesario para generar ::before / ::after. */
+.nav-search p:first-child::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%; /* Círculo si ancho = alto */
+    background-color: #f00f07;
+}
+
+/* Botones: enlace con aspecto de botón. */
+.nav-search a, .hero-demo {
+    display: inline-block; /* Respeta ancho/alto/padding */
+    padding: 12px 20px;
+    background-color: var(--oscuro);
+    border-radius: 30px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    /* transición en el estado normal: funciona al entrar y salir */
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.nav-search a:hover, .hero-demo:hover {
+    /* box-shadow: desplazamiento X, Y, desenfoque, color */
+    box-shadow: 0 6px 18px rgba(45, 110, 255, 0.4);
+    transform: translateY(-2px); /* Sube 2px sin alterar el flujo */
+}
+
+/* ========== 03 HERO ========== */
+
+.hero {
+    position: relative; /* Referencia para un descendiente absolute */
+    isolation: isolate; /* Crea un contexto de apilamiento propio */
+    overflow: hidden; /* Recorta lo que sobresale */
+    padding: 50px 0 60px;
+    /* radial-gradient: degradado desde un centro; se pueden combinar fondos.
+       La primera capa se pinta encima de las siguientes. */
+    background: radial-gradient(ellipse at 80% 15%, #f3dce8, transparent 60%),
+                radial-gradient(ellipse at 60% 0%, #fae6d1, transparent 55%),
+                #fbfbfa;
+}
+
+.hero-graph {
+    position: absolute; /* Sale del flujo; se sitúa respecto a .hero */
+    inset: 0; /* Equivale a top/right/bottom/left: 0 */
+    z-index: 0;
+    pointer-events: none; /* No intercepta clics */
+    /* Ejemplo estático: en Strata el script crea un canvas en este bloque. */
+    background: radial-gradient(circle at 85% 40%, #d7e9f8, transparent 30%);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1; /* El contenido se sitúa encima del fondo */
+    display: flex;
+    flex-direction: column; /* Hijos en vertical */
+    align-items: flex-start; /* En column, eje horizontal: izquierda */
+    text-align: left;
+}
+
+.hero-title {
+    margin: 0;
+    font-size: 64px;
+    font-weight: 500;
+    letter-spacing: -2px;
+    line-height: 1.1; /* Altura de línea relativa a font-size */
+}
+
+/* HTML: <span class="text-gradient">texto</span> */
+.text-gradient {
+    background: linear-gradient(90deg, #4d8bff, #8d72e8, #e18bc1);
+    background-clip: text; /* Recorta el fondo con la forma de las letras */
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+    max-width: 760px;
+    margin: 24px 0 0;
+    font-size: 20px;
+    line-height: 1.7;
+    color: #777e8b;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* Permite que los hijos bajen si no caben */
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.hero-platform:hover {
+    text-decoration: underline;
+}
+
+/* Borde degradado sencillo para una imagen: fondo del padre + padding 1px. */
+.hero-image {
+    width: 100%;
+    max-width: 760px;
+    margin: 36px auto 0;
+    padding: 1px;
+    background: linear-gradient(to right, #9bd6ad, #72b9ff);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.hero-image img {
+    display: block; /* Evita el pequeño hueco inferior de imágenes inline */
+    width: 100%;
+    height: auto; /* Mantiene proporción */
+    border-radius: 14px;
+}
+
+/* ========== 04 TARJETAS ========== */
+
+.platform, .operational-value {
+    padding: 70px 0; /* Arriba y abajo 70, laterales 0 */
+}
+
+.platform-label {
+    font-family: monospace; /* En Strata: JetBrains Mono */
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #777e8b;
+}
+
+.platform-title, .operational-title {
+    font-size: 38px;
+    font-weight: 500;
+    margin: 0 0 25px;
+}
+
+.platform-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.platform-card {
+    flex: 1; /* Reparten el espacio disponible por igual */
+    min-width: 0; /* Permite que el hijo flex se encoja */
+    min-height: 150px;
+    padding: 30px;
+    border: 1px solid;
+    border-radius: 14px;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.platform-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.platform-card > h3 { /* > selecciona hijos DIRECTOS */
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.platform-card p {
+    margin: 0;
+    line-height: 1.6;
+    color: #777e8b;
+}
+
+/* HTML: class="platform-card atlas": se aplican las dos reglas. */
+.atlas {
+    background: linear-gradient(to bottom, #edf6efbd, #fbfbfa);
+    border-color: #cfe5d6;
+}
+.nexus {
+    background: linear-gradient(to bottom, #eaf0fab6, #fbfbfa);
+    border-color: #cbdaf0;
+}
+.canvas {
+    background: linear-gradient(to bottom, #f3e9f7bb, #fbfbfa);
+    border-color: #e2cce9;
+}
+
+.platform-core {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 30px;
+    margin-top: 20px;
+    background-color: #f5f5f4;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+}
+
+.platform-core h3 {
+    margin: 0;
+    min-width: 200px; /* Reserva espacio; quitar en móvil si no cabe */
+}
+.platform-core p {
+    margin: 0;
+}
+
+/* Variante de los apuntes para tarjetas que saltan de fila:
+   .platform-cards { flex-wrap: wrap; }
+   .platform-card { flex: 1 1 260px; }
+   flex: grow shrink basis (crecer, encoger, tamaño inicial). */
+
+/* ========== 05 MESSAGE ========== */
+
+.message {
+    padding: 65px 20px;
+    background: radial-gradient(ellipse at 0% 100%, #dfead4, transparent 55%),
+                radial-gradient(ellipse at 100% 0%, #e0eaf8, transparent 55%),
+                #f4f3ef;
+}
+
+.message .container {
+    max-width: 850px;
+    text-align: center; /* Centra texto; margin auto centra el bloque */
+}
+
+.message h2 {
+    font-size: 28px;
+    font-weight: 500;
+    margin: 0 0 20px;
+}
+
+.message p {
+    margin: 0;
+    color: #666;
+}
+
+/* ========== 06 PANEL ========== */
+
+.operational-value {
+    background-color: white;
+}
+.operational-value .container {
+    max-width: 1040px;
+}
+.operational-panel {
+    border-radius: 22px;
+    border: 1.5px solid transparent;
+    /* Borde degradado: dos fondos, uno para el interior y otro para el borde */
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(90deg, #86efac, #93c5fd, #3b82f6) border-box;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.05);
+    padding: 28px 30px;
+}
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #64748b;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e5e5; /* Línea separadora */
+    margin-bottom: 25px;
+}
+
+.panel-metrics {
+    display: flex;
+    gap: 30px;
+}
+.metric-box {
+    flex: 1;
+    min-width: 0;
+}
+
+.gradient-bar-small {
+    display: block;
+    width: 20px;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #4ade80, #2563eb);
+}
+
+.metric-number {
+    font-size: 56px;
+    font-weight: 300;
+    margin: 0 0 12px;
+}
+
+.metric-symbol, .metric-unit {
+    font-size: 28px;
+    color: #94a3b8;
+}
+
+.metric-badge {
+    display: inline-block;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #dcfce7, #dbeafe) padding-box,
+                linear-gradient(90deg, #86efac, #93c5fd) border-box;
+    font-size: 12px;
+    padding: 3px 12px;
+    white-space: nowrap;
+}
+
+/* ========== 07 FROM FIELD ========== */
+
+.from-field {
+    background: radial-gradient(ellipse at 85% 10%, #263d32, transparent 55%),
+                #0e0f13;
+    padding: 70px 0;
+    color: white;
+}
+
+.from-field .container {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+.field-content {
+    flex: 1; /* Ocupa el espacio que sobra */
+}
+.field-number {
+    font-size: 100px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.field-card {
+    width: 440px;
+    flex-shrink: 0; /* No se encoge; en responsive cambiamos el ancho */
+    border: 1px solid #303036;
+    border-radius: 14px;
+    background: #1a1b1d;
+    overflow: hidden; /* Recorta el degradado a las esquinas */
+}
+.field-card-gradient {
+    height: 2px;
+    background: linear-gradient(to right, #e9ca55, #65c999, #498cff, #a05ce7);
+}
+.field-card-content {
+    padding: 28px;
+}
+.field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid #303036;
+}
+
+/* ========== 08 EXTRAS (APUNTES DE CLASE) ==========
+   Grid y keyframes no aparecen en el CSS de Strata.
+   Grid estaba prohibido en esa práctica; usarlo solo cuando se permita. */
+
+#extras { /* # selecciona por id; . selecciona por clase */
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.sticky-demo {
+    position: sticky; /* Mantiene su espacio y se pega al llegar a top */
+    top: var(--navH);
+    z-index: 2;
+    padding: 10px;
+    background: #dbeafe;
+}
+
+.grid-demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas de igual tamaño */
+    grid-template-rows: auto auto; /* 2 filas según contenido */
+    gap: 15px;
+    margin: 20px 0;
+}
+.grid-demo > div {
+    padding: 20px;
+    background: #eaf0fa;
+    border-radius: 8px;
+}
+.grid-wide {
+    grid-column: 1 / 3; /* Desde la línea 1 hasta la 3: dos columnas */
+}
+
+/* Combinaciones, estados y pseudoelementos. */
+.lista-demo > li:first-child {
+    color: #2563eb;
+}
+.lista-demo > li:last-child {
+    font-weight: bold;
+}
+.lista-demo > li:nth-child(2) {
+    color: #64748b;
+}
+.lista-demo > li::after {
+    content: " ✓";
+    color: green;
+}
+
+.truncate-single {
+    width: 250px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Muestra ... cuando no cabe */
+}
+
+/* transition necesita un cambio de valor; animation tiene sus keyframes. */
+@keyframes pulsar {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+.animacion-demo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #dbeafe;
+    animation: pulsar 1.5s ease-in-out 2; /* nombre duración ritmo repeticiones */
+    margin: 20px 0;
+}
+
+/* Unidades: px=fijo, %=relativo al contenedor, rem=fuente raíz,
+   vw/vh=viewport, clamp(mínimo, preferido, máximo)=tamaño fluido. */
+.extras h2 {
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+.extras form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.extras input, .extras button {
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+.extras input:focus {
+    border-color: #4d8bff;
+}
+
+/* ========== 09 FOOTER ========== */
+/* Adaptado de la parte final del CSS del proyecto. */
+
+.footer {
+    padding: 40px 0;
+    color: #b5b5be;
+    background: #16171c;
+}
+
+.footer .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+.footer a:hover {
+    color: white;
+}
+
+/* ========== 10 RESPONSIVE ========== */
+/* Desktop first: primero CSS de ordenador, al final sobrescrituras.
+   max-width: se activa hasta ese ancho, inclusive.
+   min-width: se activa desde ese ancho, inclusive.
+   767px y 768px son los cortes usados en Strata. */
+
+@media (max-width: 1100px) {
+    .navbar {
+        padding: 0 20px;
+    }
+    .from-field .container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+    }
+    .field-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .navbar {
+        padding: 0 15px;
+    }
+    .nav-links, .nav-search p:first-child {
+        display: none; /* Oculta y elimina del flujo; no ocupa espacio */
+    }
+    .nav-logo {
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+    .nav-search a {
+        padding: 10px 12px;
+    }
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .hero-title {
+        font-size: 40px;
+    }
+    .hero-graph {
+        display: none;
+    }
+    .platform-cards, .platform-core, .panel-metrics {
+        flex-direction: column; /* De fila horizontal a columna vertical */
+    }
+    .platform-card {
+        flex: auto;
+    }
+    .platform-core {
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .platform-core h3 {
+        min-width: 0;
+    }
+    .platform-title, .operational-title {
+        font-size: 28px;
+    }
+    .operational-panel {
+        padding: 20px;
+    }
+    .field-number {
+        font-size: 64px;
+    }
+    .grid-demo {
+        grid-template-columns: 1fr;
+    }
+    .grid-wide {
+        grid-column: 1 / 2; /* Ya solo hay una columna */
+    }
+    .footer .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Accesibilidad: respeta preferencias del sistema. */
+@media (prefers-reduced-motion: reduce) {
+    .animacion-demo {
+        animation: none;
+    }
+    .platform-card, .hero-demo, .nav-search a {
+        transition: none;
+    }
+}
+
+/* ========== 11 ERRORES ==========
+
+1. CSS no funciona: comprobar link href, nombre del archivo, rutas y llaves.
+2. Clase no funciona: mismo nombre exacto en HTML y CSS.
+   En vuestro CSS aparecía .hero-patform en lugar de .hero-platform.
+3. HTML: un solo title en head (el original tenía dos).
+4. Flex no centra: display:flex va en el PADRE.
+   row: justify-content horizontal, align-items vertical.
+   column: justify-content vertical, align-items horizontal.
+   justify-self no distribuye un hijo flex; left no actúa en position:static.
+5. Navbar tapa contenido: reservar su altura y usar scroll-margin-top.
+6. Absolute se va fuera: padre position:relative.
+7. Tarjetas desbordan: revisar min-width, width, padding, flex-shrink y @media.
+8. Imagen deformada: width:100%; height:auto; o object-fit si altura fija.
+9. Hover brusco: transition en estado normal, no solo en :hover.
+10. Responsive falla: meta viewport, selector correcto y @media al final.
+11. Propiedad sobrescrita: misma especificidad -> suele ganar la última;
+    id tiene más especificidad que class, class más que etiqueta.
+12. Grid: comprobar que el ejercicio permite usarlo.
+13. Revisar a 1440, 768, 390 y 360 px con herramientas del navegador.
+*/

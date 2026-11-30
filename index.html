@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Permite adaptar la página a dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Práctica de repaso HTML y CSS</title>
+
+    <!-- Conecta el HTML con el archivo CSS -->
+    <link rel="stylesheet" href="estils.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         02. NAVBAR - BARRA DE NAVEGACIÓN
+         Position fixed, Flexbox, enlaces y botones
+    ========================================== -->
+
+    <header class="navbar">
+
+        <!-- Logotipo formado por imagen y texto -->
+        <a href="#home" class="nav-logo">
+            <img src="ejemplo.svg" alt="" class="logo">
+            <span>STRATA · REPASO</span>
+        </a>
+
+        <!-- Menú de navegación -->
+        <!-- href="#platform" busca el elemento con id="platform" -->
+        <nav class="nav-links">
+            <a href="#platform">Tarjetas</a>
+            <a href="#operational-value">Panel</a>
+            <a href="#extras">Extras</a>
+        </nav>
+
+        <!-- Parte derecha de la navbar -->
+        <div class="nav-search">
+            <p>Ejemplo de etiqueta</p>
+            <a href="#contacto">Contacto</a>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN: contiene el contenido principal de la página -->
+
+    <main>
+
+        <!-- =========================================
+             03. HERO - PRESENTACIÓN PRINCIPAL
+             Contenedores, imágenes, degradados y capas
+        ========================================== -->
+
+        <section class="hero" id="home">
+
+            <!-- Fondo situado detrás del contenido -->
+            <!-- Position absolute y z-index -->
+            <div class="hero-graph" aria-hidden="true"></div>
+
+            <!-- Contenedor centrado con max-width y margin auto -->
+            <div class="container">
+
+                <!-- H1: título principal de la web -->
+                <!-- Span: permite modificar una parte del texto -->
+                <h1 class="hero-title">
+                    Diseño web
+                    <span class="text-gradient">responsive.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Ejemplo para practicar los componentes
+                    de nuestro proyecto.
+                </p>
+
+                <!-- Contenedor de botones con Flexbox -->
+                <div class="hero-buttons">
+
+                    <a href="#platform" class="hero-demo">
+                        Ver tarjetas
+                    </a>
+
+                    <a href="#operational-value" class="hero-platform">
+                        Ver panel →
+                    </a>
+
+                </div>
+
+                <!-- Imagen con borde degradado -->
+                <!-- El div exterior crea el borde -->
+                <div class="hero-image">
+                    <img src="ejemplo.svg"
+                         alt="Esquema abstracto de una página web">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             04. PLATFORM - TARJETAS CON FLEXBOX
+             Flex, gap, hover, sombras y bordes
+        ========================================== -->
+
+        <section class="platform" id="platform">
+
+            <div class="container">
+
+                <p class="platform-label">FLEXBOX</p>
+
+                <h2 class="platform-title">
+                    Tres tarjetas alineadas
+                </h2>
+
+                <!-- PADRE: display flex -->
+                <div class="platform-cards">
+
+                    <!-- HIJOS: flex 1 -->
+
+                    <!-- Un elemento puede tener varias clases -->
+                    <!-- platform-card: estilo común -->
+                    <!-- atlas: estilo específico -->
+
+                    <article class="platform-card atlas">
+                        <h3>Atlas</h3>
+                        <p>Primera tarjeta.</p>
+                    </article>
+
+                    <article class="platform-card nexus">
+                        <h3>Nexus</h3>
+                        <p>Segunda tarjeta.</p>
+                    </article>
+
+                    <article class="platform-card canvas">
+                        <h3>Canvas</h3>
+                        <p>Tercera tarjeta.</p>
+                    </article>
+
+                </div>
+
+                <!-- Caja horizontal debajo de las tarjetas -->
+                <!-- En móvil cambia de fila a columna -->
+
+                <div class="platform-core">
+
+                    <h3>Strata Core</h3>
+
+                    <p>
+                        Un título y un texto en la misma fila.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             05. MESSAGE - FRANJA DE TEXTO
+             Autocenter, text-align y radial-gradient
+        ========================================== -->
+
+        <section class="message">
+
+            <div class="container">
+
+                <h2>Franja de mensaje</h2>
+
+                <p>
+                    Degradados radiales y un contenedor centrado.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             06. OPERATIONAL VALUE - PANEL DE DATOS
+             Bordes degradados, columnas y etiquetas
+        ========================================== -->
+
+        <section class="operational-value" id="operational-value">
+
+            <div class="container">
+
+                <h2 class="operational-title">
+                    Panel de datos
+                </h2>
+
+                <!-- Caja principal con borde degradado -->
+                <div class="operational-panel">
+
+                    <!-- Cabecera distribuida con space-between -->
+                    <div class="panel-top">
+                        <span>RESUMEN</span>
+                        <span>EJEMPLO</span>
+                    </div>
+
+                    <!-- Padre Flexbox de dos columnas -->
+                    <div class="panel-metrics">
+
+                        <!-- Primera columna -->
+                        <div class="metric-box">
+
+                            <!-- Barra decorativa creada con CSS -->
+                            <span class="gradient-bar-small"></span>
+
+                            <p>Ingresos</p>
+
+                            <!-- Span para modificar únicamente el símbolo -->
+                            <p class="metric-number">
+                                <span class="metric-symbol">€</span>240
+                            </p>
+
+                            <!-- Etiqueta pequeña con borde redondeado -->
+                            <span class="metric-badge">+10 %</span>
+
+                        </div>
+
+                        <!-- Segunda columna -->
+                        <div class="metric-box">
+
+                            <span class="gradient-bar-small"></span>
+
+                            <p>Tiempo</p>
+
+                            <p class="metric-number">
+                                12<span class="metric-unit">h</span>
+                            </p>
+
+                            <span class="metric-badge">Ejemplo</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             07. FROM FIELD - DOS COLUMNAS DIFERENTES
+             Flex 1, flex-shrink y anchuras fijas
+        ========================================== -->
+
+        <section class="from-field">
+
+            <!-- Padre con display flex -->
+            <div class="container">
+
+                <!-- Columna izquierda: ocupa el espacio disponible -->
+                <div class="field-content">
+
+                    <h2 class="field-number">120</h2>
+
+                    <p>
+                        Contenido a la izquierda;
+                        datos a la derecha.
+                    </p>
+
+                </div>
+
+                <!-- Columna derecha: anchura controlada -->
+                <div class="field-card">
+
+                    <!-- Línea decorativa superior con degradado -->
+                    <div class="field-card-gradient"></div>
+
+                    <div class="field-card-content">
+
+                        <!-- Cada fila utiliza space-between -->
+                        <div class="field-row">
+                            <span>Proyectos</span>
+                            <strong>12</strong>
+                        </div>
+
+                        <div class="field-row">
+                            <span>Equipos</span>
+                            <strong>4</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             08. EXTRAS DEL TEMARIO
+             Estos ejemplos no pertenecen al Strata original
+        ========================================== -->
+
+        <section class="extras container" id="extras">
+
+            <h2>Otros conceptos de clase</h2>
+
+            <p>
+                Grid, selectores, animaciones y formularios.
+            </p>
+
+
+            <!-- 08.1 POSITION STICKY -->
+
+            <!-- Se queda pegado al alcanzar una posición
+                 mientras permanezca dentro de su contenedor -->
+
+            <div class="sticky-demo">
+                Sticky: se pega al hacer scroll.
+            </div>
+
+
+            <!-- 08.2 GRID -->
+
+            <!-- Padre: display grid -->
+            <div class="grid-demo">
+
+                <!-- Este elemento ocupa las dos columnas -->
+                <div class="grid-wide">
+                    Grid: ocupa las dos columnas
+                </div>
+
+                <div>Columna 1</div>
+
+                <div>Columna 2</div>
+
+            </div>
+
+
+            <!-- 08.3 LISTAS Y PSEUDOCLASES -->
+
+            <!-- Permite practicar:
+                 :first-child
+                 :last-child
+                 :nth-child()
+                 ::before
+                 ::after
+            -->
+
+            <ul class="lista-demo">
+
+                <li>Primer elemento</li>
+
+                <li>Segundo elemento</li>
+
+                <li>Último elemento</li>
+
+            </ul>
+
+
+            <!-- 08.4 TEXTO RECORTADO CON ELLIPSIS -->
+
+            <p class="truncate-single">
+                Texto demasiado largo para caber en una sola línea.
+            </p>
+
+
+            <!-- 08.5 ANIMACIONES CSS -->
+
+            <!-- La clase contiene una animación con @keyframes -->
+
+            <div class="animacion-demo">
+                CSS
+            </div>
+
+
+            <!-- 08.6 FORMULARIOS -->
+
+            <form>
+
+                <!-- El for del label coincide con el id del input -->
+                <label for="correo">
+                    Correo electrónico:
+                </label>
+
+                <!-- type: tipo de dato -->
+                <!-- placeholder: texto de ejemplo -->
+                <!-- required: campo obligatorio -->
+
+                <input id="correo"
+                       name="correo"
+                       type="email"
+                       placeholder="correo@ejemplo.com"
+                       required>
+
+                <!-- type button: no envía el formulario -->
+
+                <button type="button">
+                    Botón de prueba
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         09. FOOTER - PIE DE PÁGINA
+         Flexbox, enlaces y copyright
+    ========================================== -->
+
+    <footer class="footer" id="contacto">
+
+        <div class="container footer-content">
+
+            <a href="#home">Volver arriba ↑</a>
+
+            <nav>
+                <a href="#platform">Tarjetas</a>
+                <a href="#extras">Extras</a>
+            </nav>
+
+            <small>© 2026 · Ejemplo de repaso</small>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
