@@ -1,0 +1,73 @@
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.nav-principal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-principal > a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-principal > a:hover {
+    color: #38bdf8;
+}
+
+.wrapper {
+    max-width: 1000px;
+    margin: 80px auto 0 auto;
+}
+
+.avantatges > li {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+.avantatges > li:first-child {
+    font-weight: bold;
+}
+
+.avantatges > li:last-child {
+    color: green;
+}
+
+.avantatges > li::before {
+    content: "✓ ";
+    color: green;
+}
+
+.layout-contacte {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .layout-contacte {
+        grid-template-columns: 1fr;
+    }
+
+    .wrapper {
+        padding: 0 20px;
+    }
+}

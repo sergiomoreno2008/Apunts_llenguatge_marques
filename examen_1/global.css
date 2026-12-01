@@ -1,0 +1,47 @@
+.menu-fix {
+    position: fixed;
+    /* Falta el width: 100% para que ocupe todo el ancho de la pantalla */
+    top: 0;
+    background-color: #222;
+    color: white;
+    left: 0;
+    height: 60px;
+    width: 100%;
+}
+
+.contenidor {
+    max-width: 1100px;
+    margin: auto;
+    margin-top: 80px;
+    /*  Falta margin-top: 80px; (mayor a los 60px del menú). */
+    /* El menú tapa el principio del contenido */
+}
+
+.graella {
+    display: flex;
+    gap: 20px;
+    /* falta flex-wrap: wrap; en el contenedor padre. */
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1 1 260px;
+    background: #f4f4f4;
+}
+.menu-fix a {
+    color: white;
+    text-decoration: none;
+    padding: 20px;
+    display: inline-block;
+}
+
+
+.card:first-child::before {
+    border: 2px solid red;
+}
+
+@media (min-width: 768px) {
+    .graella {
+        flex-direction: column;
+    }
+}
