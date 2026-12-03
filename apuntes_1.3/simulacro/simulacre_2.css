@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f2;
+    color: #222222;
+}
+
+.contenidor {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* HEADER Y NAV */
+.capcalera {
+    background-color: #1e2227;
+    color: #ffffff;
+    padding: 15px 0;
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.capcalera nav {
+    display: flex;
+    gap: 20px;
+}
+
+.capcalera a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+main {
+    padding: 40px 20px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #b34737;
+    color: #ffffff;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+}
+
+/* =========================================
+   PÁGINA EQUIP.HTML (FLEXBOX + FLEX-WRAP)
+========================================= */
+.graella-equips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.targeta-equip {
+    flex: 1 1 280px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.targeta-equip img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* =========================================
+   PÁGINA INDIVIDUAL.HTML (FITXES AMB FLEXBOX)
+========================================= */
+.llistat-individuals {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fitxa-individual {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.fitxa-individual img {
+    width: 220px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.fitxa-text {
+    flex: 1;
+}
+
+/* FOOTER */
+.peu {
+    background-color: #1e2227;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* =========================================
+   ADAPTACIÓN A MÓVIL (< 768px)
+========================================= */
+@media (max-width: 767px) {
+    .nav-flex {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* En móvil, equip.html pasa a una sola columna */
+    .targeta-equip {
+        flex: 1 1 100%;
+    }
+
+    /* En móvil, individual.html cambia de fila a columna */
+    .fitxa-individual {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .fitxa-individual img {
+        width: 100%;
+        height: 200px;
+    }
+}

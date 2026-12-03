@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura del Sistema</title>
+    <link rel="stylesheet" href="capes.css">
+</head>
+<body>
+
+    <main class="contenidor">
+        <h1>Arquitectura per capes</h1>
+
+        <div class="selector-capes">
+            <!-- 1. RADIOS OCULTOS (mateix name, id únic, primer amb checked) -->
+            <input type="radio" name="capes" id="c1" checked hidden>
+            <input type="radio" name="capes" id="c2" hidden>
+            <input type="radio" name="capes" id="c3" hidden>
+            <input type="radio" name="capes" id="c4" hidden>
+
+            <!-- 2. LABELS CLICABLES -->
+            <div class="capcalera-titols">
+                <label for="c1">01. Infraestructura</label>
+                <label for="c2">02. Seguretat</label>
+                <label for="c3">03. Dades</label>
+                <label for="c4">04. Monitoratge</label>
+            </div>
+
+            <!-- 3. LES 4 SECCIONS AMB L'ESTRUCTURA EXACTA I DADES DE capes.json -->
+            <div class="contingut-capa capa-1">
+                <div class="capcalera-fitxa">
+                    <h2>01. Infraestructura</h2>
+                    <span class="estat">Actiu</span>
+                </div>
+                <h3>Servidors i xarxa</h3>
+                <p>Gestió centralitzada dels nodes de producció i còpies de seguretat diàries.</p>
+            </div>
+
+            <div class="contingut-capa capa-2">
+                <div class="capcalera-fitxa">
+                    <h2>02. Seguretat</h2>
+                    <span class="estat">Actiu</span>
+                </div>
+                <h3>Control d'accés</h3>
+                <p>Autenticació en dos passos i xifrat de comunicacions entre serveis interns.</p>
+            </div>
+
+            <div class="contingut-capa capa-3">
+                <div class="capcalera-fitxa">
+                    <h2>03. Dades</h2>
+                    <span class="estat">Manteniment</span>
+                </div>
+                <h3>Emmagatzematge</h3>
+                <p>Replicació en temps real de les bases de dades relacionals i consultes ràpides.</p>
+            </div>
+
+            <div class="contingut-capa capa-4">
+                <div class="capcalera-fitxa">
+                    <h2>04. Monitoratge</h2>
+                    <span class="estat">Actiu</span>
+                </div>
+                <h3>Alertes i mètriques</h3>
+                <p>Supervisió contínua del rendiment amb notificacions automàtiques d'incidències.</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

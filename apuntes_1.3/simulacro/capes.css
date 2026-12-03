@@ -1,0 +1,154 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 2. CONTENEDOR PRINCIPAL (TARJETA) */
+.contenidor {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 760px;
+    padding: 36px 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 
+                0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+}
+
+.contenidor h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+}
+
+/* 3. BARRA DE PESTAÑAS (LABELS) */
+.capcalera-titols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 28px;
+}
+
+.capcalera-titols label {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #64748b;
+    padding: 10px 16px 12px 16px;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px; /* Superpone el borde activo sobre la línea gris */
+    border-radius: 8px 8px 0 0;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.capcalera-titols label:hover {
+    color: #0f172a;
+    background-color: #f8fafc;
+}
+
+/* Comprovació 4: El títol seleccionat canvia de color amb :checked */
+#c1:checked ~ .capcalera-titols label[for="c1"],
+#c2:checked ~ .capcalera-titols label[for="c2"],
+#c3:checked ~ .capcalera-titols label[for="c3"],
+#c4:checked ~ .capcalera-titols label[for="c4"] {
+    color: #b34737;
+    border-bottom-color: #b34737;
+    background-color: #fff5f3;
+}
+
+/* 4. CONTENIDO DE CADA CAPA */
+/* Comprovació 3: Amagar totes les capes per defecte */
+.contingut-capa {
+    display: none;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+/* Comprovació 3 i 5: Mostrar només la capa seleccionada + aparició progressiva */
+#c1:checked ~ .capa-1,
+#c2:checked ~ .capa-2,
+#c3:checked ~ .capa-3,
+#c4:checked ~ .capa-4 {
+    display: block;
+    animation: apareixerProgressiu 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Cabecera interna de la ficha (Título + Etiqueta de estado) */
+.capcalera-fitxa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.capcalera-fitxa h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* 5. BADGES / ETIQUETAS DE ESTADO */
+.estat {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+/* Color ámbar automático para la capa 3 ("Manteniment") */
+.capa-3 .estat {
+    background-color: #fef3c7;
+    color: #b45309;
+    border-color: #fde68a;
+}
+
+/* Subtítulo y párrafo descriptivo */
+.contingut-capa h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.contingut-capa p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+/* 6. ANIMACIÓN DE ENTRADA */
+@keyframes apareixerProgressiu {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
