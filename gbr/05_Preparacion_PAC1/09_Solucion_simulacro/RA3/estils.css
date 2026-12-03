@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f4; color: #233744; }
+header { background: #233744; color: white; padding: 24px; }
+header h1 { margin: 0; }
+main { max-width: 850px; margin: 0 auto; padding: 24px 20px; }
+footer { text-align: center; padding: 16px; color: #526673; }
+
+.capes { position: relative; }
+.capes input[type="radio"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.capes label { display: inline-block; cursor: pointer; padding: 12px 14px; border-bottom: 3px solid transparent; font-weight: bold; color: #526673; }
+.capes input:checked + label { color: #12645c; border-color: #12645c; }
+.capes input:focus-visible + label { outline: 2px solid #12645c; }
+.continguts { margin-top: 16px; border: 1px solid #d5e0df; border-radius: 12px; background: white; min-height: 300px; }
+.continguts .capa { display: none; padding: 22px; }
+.capa h2 { margin: 0 0 8px; }
+.capa h3 { margin: 0 0 18px; color: #526673; font-size: 16px; }
+.capa img { display: block; width: 100%; max-width: 320px; border-radius: 8px; }
+.capa p { line-height: 1.5; }
+#c1:checked ~ .continguts .capa1,
+#c2:checked ~ .continguts .capa2,
+#c3:checked ~ .continguts .capa3,
+#c4:checked ~ .continguts .capa4 { display: block; animation: apareixer .6s ease; }
+@keyframes apareixer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+    #c1:checked ~ .continguts .capa1,
+    #c2:checked ~ .continguts .capa2,
+    #c3:checked ~ .continguts .capa3,
+    #c4:checked ~ .continguts .capa4 { animation: none; }
+}

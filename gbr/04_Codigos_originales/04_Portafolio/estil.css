@@ -1,0 +1,182 @@
+/* Colors i mides que es repeteixen a tota la pàgina. */
+:root {
+  --fons: #f6f5f0;
+  --blanc: #ffffff;
+  --text: #152c3b;
+  --gris: #53616a;
+  --verd: #24644c;
+  --verd-clar: #e5eee4;
+  --vora: #dce1db;
+  --radi: 22px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fons); color: var(--text); }
+.curriculum { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { line-height: 1.12; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 650; letter-spacing: -1.7px; }
+h3 { font-size: 1.45rem; font-weight: 650; letter-spacing: -.5px; }
+p { color: var(--gris); }
+section, footer { scroll-margin-top: 100px; }
+a:focus-visible { outline: 3px solid var(--verd); outline-offset: 6px; }
+.contenidor { width: min(1120px, calc(100% - 64px)); margin: auto; }
+.saltar { position: fixed; top: -100px; left: 20px; padding: 12px 20px; background: white; z-index: 10; }
+.saltar:focus { top: 12px; }
+
+/* Menú superior. */
+.capcalera { position: sticky; top: 0; z-index: 5; background: var(--fons); border-bottom: 1px solid var(--vora); }
+.navegacio { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.marca { font-size: 2rem; font-weight: 800; letter-spacing: -2px; }
+.marca span { color: var(--verd); }
+.enllacos { display: flex; align-items: center; gap: 30px; font-size: .9rem; font-weight: 600; }
+.enllacos a { transition: color .2s; }
+.enllacos a:hover { color: var(--verd); }
+.contacte-nav { padding: 10px 18px; border: 1px solid var(--vora); border-radius: 30px; }
+.contacte-nav span { margin-left: 12px; }
+
+/* Presentació i fotografia. */
+.presentacio { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 64px; padding-top: 76px; padding-bottom: 86px; }
+.etiqueta { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px; border: 1px solid var(--vora); border-radius: 30px; color: var(--verd); font-size: .78rem; font-weight: 700; }
+.punt { width: 7px; height: 7px; border-radius: 50%; background: var(--verd); }
+#nombre { margin: 14px 0 24px; font-size: clamp(3.2rem, 6vw, 5.2rem); letter-spacing: -4px; font-weight: 750; }
+.punt-titol { color: var(--verd); }
+.subtitol { margin-bottom: 20px; font-size: 1.55rem; line-height: 1.4; color: var(--text); letter-spacing: -.5px; }
+.subtitol strong { color: var(--verd); font-weight: 650; }
+.introduccio { max-width: 480px; font-size: .98rem; }
+.accions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.boto { display: inline-flex; justify-content: center; align-items: center; gap: 16px; border-radius: 10px; padding: 14px 18px; font-size: .85rem; font-weight: 650; transition: background .2s, transform .2s; }
+.boto:hover { transform: translateY(-2px); }
+.boto-principal { background: var(--text); color: white; }
+.boto-principal:hover { background: var(--verd); }
+.boto-secundari { border: 1px solid var(--vora); }
+.boto-secundari:hover { background: var(--verd-clar); }
+.presentacio-visual { position: relative; padding: 8px 12px 25px; }
+.foto-marc { padding: 17px; background: #e3e9db; border-radius: 24px; transform: rotate(2deg); }
+.foto-etiqueta { display: flex; justify-content: space-between; margin: 0 3px 12px; color: var(--verd); font-size: .8rem; font-weight: 600; }
+.foto-perfil { width: 100%; height: 370px; object-fit: cover; object-position: center 25%; border-radius: 12px; background: #d1dcc9; color: var(--text); }
+.foto-peu { display: flex; justify-content: space-between; padding: 17px 3px 0; font-size: .8rem; font-weight: 600; }
+.nota-codi { position: absolute; left: -24px; bottom: 0; display: flex; align-items: center; gap: 16px; padding: 15px 24px; background: var(--blanc); border: 1px solid var(--vora); border-radius: 14px; box-shadow: 0 12px 32px #152c3b0d; font-size: .85rem; line-height: 1.45; }
+.nota-codi > span { font-size: 1.9rem; color: var(--verd); font-weight: 700; }
+.franja { border-top: 1px solid var(--vora); border-bottom: 1px solid var(--vora); }
+.franja-interior { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 20px; padding-bottom: 20px; font-size: .78rem; font-weight: 650; color: var(--verd); }
+.franja-interior > span:nth-child(2) { font-size: 1.4rem; }
+
+/* Seccions i targetes. */
+.seccio { padding-top: 80px; padding-bottom: 80px; }
+.seccio-cap { margin-bottom: 34px; }
+.sobrelinia { margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px; color: var(--verd); font-size: .72rem; font-weight: 700; }
+.seccio-cap h2 { margin-bottom: 0; }
+.sobre-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; }
+.targeta { padding: 32px; background: var(--blanc); border: 1px solid var(--vora); border-radius: var(--radi); }
+.targeta h3 { margin-bottom: 13px; }
+.targeta > p { font-size: .9rem; }
+.icona { display: inline-flex; justify-content: center; align-items: center; width: 44px; height: 44px; margin-bottom: 24px; border-radius: 12px; background: var(--verd-clar); color: var(--verd); font-size: 1.4rem; font-weight: 600; }
+.fortaleses { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 25px 0 0; padding: 0; }
+.fortaleses li { padding: 8px 14px; background: var(--verd-clar); color: var(--verd); border-radius: 30px; font-size: .85rem; }
+.objectius { list-style: none; padding: 0; margin: 24px 0 0; }
+.objectius li { display: flex; align-items: flex-start; gap: 18px; padding: 16px 0; border-top: 1px solid var(--vora); }
+.objectius li > span { color: var(--verd); font-size: .8rem; padding-top: 3px; }
+.objectius strong { font-size: .95rem; font-weight: 650; }
+.objectius p { margin: 4px 0 0; font-size: .85rem; }
+
+/* Formació. */
+.formacio { background: #edf0e8; border-top: 1px solid var(--vora); border-bottom: 1px solid var(--vora); }
+.formacio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.dam-targeta { background: var(--text); color: white; border-radius: var(--radi); padding: 36px; }
+.etiqueta-clara { color: #d9eacb; border-color: #52646f; }
+.dam-targeta h3 { margin: 12px 0 22px; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -1px; }
+.dam-targeta > p:not(.etiqueta) { color: #d1d9dd; font-size: .94rem; }
+.imatge-formacio { width: 100%; height: 170px; object-fit: cover; border-radius: 12px; margin-top: 28px; background: #2d4352; color: white; }
+.formacio-detalls { display: flex; flex-direction: column; gap: 22px; }
+.estudis-llista { padding: 0; margin: 20px 0 0; list-style: none; }
+.estudis-llista li { display: flex; gap: 20px; padding: 15px 0; border-top: 1px solid var(--vora); }
+.estudis-llista span { color: var(--verd); font-size: .8rem; }
+.estudis-llista strong { font-size: .95rem; font-weight: 600; }
+.coneixements-targeta { flex: 1; }
+.coneixements { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.coneixements li { display: flex; align-items: center; gap: 10px; font-size: .88rem; }
+.coneixements span { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 36px; height: 36px; background: var(--fons); border: 1px solid var(--vora); border-radius: 8px; color: var(--verd); font-size: .72rem; font-weight: 700; }
+
+/* Projectes. */
+.projecte-principal { display: grid; grid-template-columns: 1fr 1.1fr; border: 1px solid var(--vora); border-radius: var(--radi); overflow: hidden; background: white; }
+.projecte-imatge { position: relative; display: flex; align-items: center; justify-content: center; padding: 44px; background: #e3e9db; }
+.numero-projecte { position: absolute; top: 20px; left: 24px; font-size: .8rem; color: var(--verd); }
+.projecte-imatge img { width: 100%; max-width: 330px; height: 290px; object-fit: contain; border-radius: 8px; background: #d3ddca; }
+.projecte-text { padding: 44px; }
+.categoria { color: var(--verd); text-transform: uppercase; font-size: .7rem; font-weight: 700; letter-spacing: 1.5px; }
+.projecte-text h3 { font-size: 2.5rem; letter-spacing: -1.4px; margin: 20px 0; }
+.projecte-text p { font-size: .92rem; }
+.etiquetes-projecte { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 24px 0 0; }
+.etiquetes-projecte li { border: 1px solid var(--vora); border-radius: 25px; padding: 5px 10px; font-size: .7rem; color: var(--gris); }
+.propers-titol { margin: 38px 0 20px; }
+.propers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.proper-projecte { display: flex; flex-direction: column; }
+.proper-cap { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.estat { border: 1px solid var(--vora); border-radius: 30px; padding: 5px 10px; color: var(--gris); font-size: .7rem; }
+.proper-projecte p { flex: 1; font-size: .9rem; }
+.proper-peu { display: flex; justify-content: space-between; padding-top: 18px; margin-top: 15px; border-top: 1px solid var(--vora); color: var(--verd); font-size: .78rem; font-weight: 600; }
+.imatge-final { display: flex; align-items: center; gap: 22px; padding: 22px 0 0; margin: 28px 0 0; border-top: 1px solid var(--vora); }
+.imatge-final img { width: 100px; height: 70px; object-fit: cover; background: var(--verd-clar); border-radius: 10px; font-size: .7rem; }
+.imatge-final figcaption { font-size: .88rem; color: var(--gris); }
+
+/* Peu de pàgina. */
+.peu { background: var(--text); padding: 60px 0 24px; color: white; }
+.peu .sobrelinia { color: #c2d9b5; }
+.contacte-cap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 44px; }
+.contacte-cap h2 { margin: 0; font-size: clamp(3.5rem, 7vw, 5rem); letter-spacing: -3px; }
+.contacte-cap h2 span { color: #c2d9b5; }
+.boto-contacte { background: #c2d9b5; color: var(--text); }
+.boto-contacte:hover { background: white; }
+.peu a:focus-visible { outline-color: #c2d9b5; }
+.peu-inferior { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 24px; border-top: 1px solid #415562; font-size: .75rem; }
+.peu-inferior p { color: #d1d9dd; margin: 0; }
+.peu-inferior > div { display: flex; flex-wrap: wrap; gap: 24px; }
+.peu-inferior a:hover { color: #c2d9b5; text-decoration: underline; }
+
+/* Adaptació a tauletes i mòbils. */
+@media (max-width: 950px) {
+  .presentacio { gap: 30px; }
+  #nombre { font-size: 3.8rem; }
+  .foto-perfil { height: 330px; }
+  .targeta, .dam-targeta { padding: 26px; }
+  .projecte-text { padding: 30px; }
+  .coneixements { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .contenidor { width: calc(100% - 36px); }
+  .navegacio { min-height: 76px; gap: 15px; }
+  .enllacos { gap: 15px; font-size: .78rem; }
+  .contacte-nav { padding: 0; border: 0; }
+  .contacte-nav span { display: none; }
+  .presentacio { grid-template-columns: 1fr; padding-top: 44px; padding-bottom: 44px; gap: 40px; }
+  #nombre { font-size: clamp(3rem, 10vw, 4.4rem); letter-spacing: -2.8px; }
+  .presentacio-visual { width: min(100%, 400px); margin: auto; padding: 8px 12px 22px; }
+  .nota-codi { left: 0; }
+  .foto-perfil { height: 340px; }
+  .franja-interior { flex-wrap: wrap; gap: 8px; justify-content: center; text-align: center; padding-top: 16px; padding-bottom: 16px; }
+  .franja-interior > span:nth-child(2) { display: none; }
+  .franja-interior > span { width: 100%; }
+  .seccio { padding-top: 50px; padding-bottom: 50px; }
+  h2 { letter-spacing: -1px; }
+  .sobre-grid, .formacio-grid, .propers-grid, .projecte-principal { grid-template-columns: 1fr; }
+  .coneixements { grid-template-columns: 1fr 1fr; }
+  .projecte-imatge { padding: 42px 28px 28px; }
+  .projecte-imatge img { height: 250px; }
+  .contacte-cap { align-items: flex-start; flex-direction: column; }
+  .peu-inferior { flex-direction: column; align-items: flex-start; }
+  .peu-inferior > div { gap: 16px; }
+}
+@media (max-width: 380px) {
+  .enllacos { gap: 10px; font-size: .72rem; }
+  .marca { font-size: 1.7rem; }
+  .coneixements { grid-template-columns: 1fr; }
+  .boto { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .boto, .enllacos a { transition: none; }
+}

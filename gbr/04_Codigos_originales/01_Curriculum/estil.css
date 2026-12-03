@@ -1,0 +1,521 @@
+body {
+
+    background-color: white;
+
+    color: black;
+
+    max-width: 900px;
+
+    margin: 30px auto;
+
+    padding: 20px;
+
+}
+
+.curriculum {
+
+    font-family: "Roboto" , sans-serif;
+
+}
+
+
+
+h1  {
+
+    color: navy;
+
+    font-size: 28px;
+
+    margin-top: 30px;
+
+}
+
+
+
+h2 {
+
+    color: navy;
+
+    font-size: 22px;
+
+    margin-top: 10px;
+
+}
+
+
+
+a {
+
+    color: darkgreen;
+
+    text-decoration: underline;
+
+}
+
+a:hover {
+
+    color: darkred;
+
+    background-color: lightyellow;
+
+}
+
+
+
+.destacado {
+
+    background-color: whitesmoke;
+
+}
+
+
+
+#nombre {
+
+    font-size: 32px;
+
+    text-align: center;
+
+    margin-top: 0;
+
+    margin-bottom: 10px;
+
+
+
+}
+
+
+
+#fortaleses > li {
+
+
+
+    color: black;
+
+    padding: 8px;
+
+    border-radius: 5px;
+
+    
+
+}
+
+
+
+#nombre::before {
+
+    content: " ";
+
+    color: goldenrod;
+
+}
+
+
+
+#nombre::after {
+
+    content: " ";
+
+    color: goldenrod;
+
+}
+
+
+
+nav {
+
+    display: flex;
+
+    justify-content: space-evenly;
+
+    align-items: center;
+
+    padding: 15px;
+
+    background-color: navy;
+
+}
+
+
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 8px;
+
+    font-weight: bold;
+
+}
+
+
+
+nav a:hover {
+
+    color: navy;
+
+    background-color: white;
+
+}
+
+
+
+img {
+
+    display: block;
+
+    margin: 20px auto;
+
+    border: 1px solid lightgray;
+
+    border-radius: 10px;
+
+}
+
+
+
+html {
+
+    background-color: lightgray;
+
+}
+
+p {
+
+    font-size: 16px;
+
+    line-height: 26px;
+
+    text-align: justify;
+
+}
+
+
+
+footer {
+
+    background-color: navy;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+    margin-top: 30px;
+
+}
+
+
+
+footer a {
+
+    color: white;
+
+    text-decoration: none;
+
+}
+
+
+
+footer h2 {
+
+    color: white;
+
+    margin-top: 0;
+
+}
+
+
+
+.enllacos-contacte {
+
+    display: flex;
+
+    justify-content: space-evenly;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+
+footer a:hover {
+
+    color: gold;
+
+    background-color: navy;
+
+}
+
+
+
+ul, ol {
+
+    background-color: whitesmoke;
+
+    padding: 20px 20px 20px 40px;
+
+    border-radius: 10px;
+
+}
+
+
+
+li {
+
+    margin-bottom: 8px;
+
+}
+
+
+
+
+
+hr {
+
+    border: 1px solid lightgray;
+
+    margin: 30px 0;
+
+}
+
+
+
+strong {
+
+    color: navy;
+
+    font-size: 18px;
+
+}
+
+
+
+li p {
+
+    color: black;
+
+    margin-top: 8px;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.logo-python {
+
+    border: none;
+
+}
+
+#estudis, #projectes {
+
+    text-align: center;
+
+    background-color: whitesmoke;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    margin-top: 40px;
+
+}
+
+
+
+.apartats {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    margin: 25px 0;
+
+}
+
+
+
+.columna {
+
+    background-color: whitesmoke;
+
+    padding: 15px;
+
+}
+
+
+
+.presentacio {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin: 30px 0;
+
+}
+
+
+
+.presentacio img {
+
+    margin: 0;
+
+    border: 1px solid lightgray;
+
+}
+
+
+
+.presentacio h2 {
+
+    font-size: 20px;
+
+    margin-top: 0;
+
+    text-align: center;
+
+}
+
+
+
+#coneixements {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+}
+
+
+
+#coneixements > li {
+
+    background-color: white;
+
+    color: black;
+
+    padding: 10px;
+
+    margin: 0;
+
+}
+
+
+
+#projectes-futurs {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    margin: 25px 0;
+
+}
+
+
+
+#projectes-futurs > li {
+
+    background-color: white;
+
+    color: black;
+
+    padding: 15px;
+
+    margin: 0;
+
+    border: 1px solid lightgray;
+
+}
+
+
+
+.tornar-inici {
+
+    position: fixed;
+
+    bottom: 20px;
+
+    right: 20px;
+
+    background-color: navy;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 10px 15px;
+
+    border: 1px solid white;
+
+    border-radius: 5px;
+
+    z-index: 10;
+
+}
+
+
+
+.tornar-inici:hover {
+
+    background-color: lightgray;
+
+    color: navy;
+
+}
+
+
+
+.estat {
+
+    display: inline-block;
+
+    background-color: whitesmoke;
+
+    color: darkgreen;
+
+    border: 1px solid darkgreen;
+
+    border-radius: 5px;
+
+    padding: 5px 10px;
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+
+
+.columna h2 {
+
+    text-align: center;
+
+}
+
+
+
+footer p {
+
+    text-align: center;
+
+}

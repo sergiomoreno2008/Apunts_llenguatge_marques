@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f4; color: #233744; font-family: Arial, sans-serif; }
+.capcalera { background: #233744; color: #fff; padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.marca { font-weight: bold; letter-spacing: 2px; }
+nav { display: flex; gap: 18px; }
+nav a { color: #fff; text-decoration: none; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 36px; }
+h1 { margin: 0 0 8px; }
+.intro { color: #526673; margin: 0 0 24px; }
+.targetes { display: flex; flex-wrap: wrap; gap: 20px; }
+.targeta { flex: 0 0 100%; min-width: 0; background: white; border: 1px solid #d5e0df; border-radius: 12px; overflow: hidden; }
+.targeta img { width: 100%; height: auto; display: block; }
+.targeta .informacio { padding: 16px; }
+.informacio h2 { margin: 0 0 8px; font-size: 21px; }
+.informacio p { margin: 8px 0 0; line-height: 1.5; }
+.fitxes { display: flex; flex-direction: column; gap: 20px; }
+.fitxa { display: flex; flex-direction: column; gap: 20px; padding: 16px; background: white; border: 1px solid #d5e0df; border-radius: 12px; }
+.fitxa img { width: 100%; max-width: 230px; height: auto; align-self: center; border-radius: 8px; }
+.fitxa .informacio { flex: 1; min-width: 0; }
+footer { background: #233744; color: white; padding: 14px 20px; text-align: center; }
+footer p { margin: 0; }
+@media (min-width: 768px) {
+    .targeta { flex-basis: calc((100% - 40px) / 3); }
+    .fitxa { flex-direction: row; align-items: center; }
+}

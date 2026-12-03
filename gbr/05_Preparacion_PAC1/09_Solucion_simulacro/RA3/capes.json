@@ -1,0 +1,30 @@
+[
+  {
+    "titol": "Escorça",
+    "subtitol": "La capa exterior",
+    "descripcio": "És la capa sòlida més externa de la Terra.",
+    "detall": "Inclou l’escorça continental i oceànica.",
+    "imatge": "imatges/escorca.svg"
+  },
+  {
+    "titol": "Mantell",
+    "subtitol": "Sota l’escorça",
+    "descripcio": "És una capa de roca majoritàriament sòlida que es pot deformar lentament.",
+    "detall": "S’estén fins al límit amb el nucli extern.",
+    "imatge": "imatges/mantell.svg"
+  },
+  {
+    "titol": "Nucli extern",
+    "subtitol": "Metall líquid",
+    "descripcio": "Està format principalment per ferro i níquel en estat líquid.",
+    "detall": "El seu moviment contribueix al camp magnètic terrestre.",
+    "imatge": "imatges/extern.svg"
+  },
+  {
+    "titol": "Nucli intern",
+    "subtitol": "El centre de la Terra",
+    "descripcio": "És una regió sòlida rica en ferro i níquel.",
+    "detall": "La pressió elevada manté el material en estat sòlid.",
+    "imatge": "imatges/intern.svg"
+  }
+]

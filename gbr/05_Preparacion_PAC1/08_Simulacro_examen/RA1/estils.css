@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #233744; background: #f1f5f4; }
+header, footer { background: #233744; color: white; padding: 20px; }
+nav a { color: white; margin-right: 16px; }
+main { max-width: 760px; margin: 24px auto; padding: 16px; }
+img { max-width: 100%; height: auto; }
+a { color: #12645c; }

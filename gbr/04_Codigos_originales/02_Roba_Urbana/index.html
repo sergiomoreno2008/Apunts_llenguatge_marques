@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roba Urbana · Inici</title>
+
+
+
+    <link rel="stylesheet" href="global.css">
+
+
+
+    <style>
+
+        .hero {
+
+            background-color: lightgray;
+
+            text-align: center;
+
+            padding: 40px;
+
+        }
+
+
+
+        .hero h1 {
+
+            font-size: 38px;
+
+        }
+
+
+
+        .hero p {
+
+            font-size: 20px;
+
+        }
+
+
+
+        .colleccions {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr 1fr;
+
+            gap: 20px;
+
+            margin: 20px 0;
+
+        }
+
+
+
+        .etiqueta {
+
+            display: inline-block;
+
+            background-color: whitesmoke;
+
+            color: darkgreen;
+
+            padding: 5px 10px;
+
+            font-size: 14px;
+
+        }
+
+
+
+        .beneficis {
+
+            display: flex;
+
+            justify-content: space-evenly;
+
+            align-items: center;
+
+            gap: 15px;
+
+
+
+            background-color: lightgray;
+
+            padding: 20px;
+
+            margin: 20px 0;
+
+        }
+
+        
+
+        @media (max-width: 600px) {
+
+            .colleccions {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+
+            .beneficis {
+
+                flex-direction: column;
+
+            }
+
+
+
+            .hero {
+
+                padding: 25px 15px;
+
+
+
+            }
+
+
+
+            .hero h1 {
+
+                font-size: 30px;
+
+            }
+
+
+
+        }
+
+
+
+    </style>
+
+</head>
+
+
+
+
+
+<body>
+
+    <div class="menu">
+
+        <a href="index.html">Inici</a>
+
+        <a href="productes.html">Productes</a>
+
+        <a href="contacte.html">Contacte</a>
+
+    </div>
+
+
+
+    <div class="contenidor">
+
+        <div class="hero">
+
+            <h1>Roba Urbana</h1>
+
+
+
+            <p>Roba còmoda i amb estil per al teu dia a dia.</p>
+
+
+
+            <button>Veure productes</button>
+
+        </div>
+
+
+
+        <h2>Les nostres col·leccions</h2>
+
+
+
+        <div class="colleccions">
+
+            <div class="targeta">
+
+                <h3>Samarretes</h3>
+
+
+
+                <p>
+
+                    Samarretes de diferents colors
+
+                    per combinar amb el teu estil.
+
+                </p>
+
+
+
+                <span class="etiqueta">Nous colors</span>
+
+            </div>
+
+
+
+            <div class="targeta">
+
+                <h3>Dessuadores</h3>
+
+
+
+                <p>
+
+                    Dessuadores còmodes per als dies de fred
+
+                    i per sortir amb els amics.
+
+                </p>
+
+
+
+                <span class="etiqueta">Comoditat</span>
+
+            </div>
+
+
+
+            <div class="targeta">
+
+                <h3>Complements</h3>
+
+
+
+                <p>
+
+                    Gorres i motxilles per completar
+
+                    els teus conjunts.
+
+                </p>
+
+
+
+                <span class="etiqueta">Estil urbà</span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="beneficis">
+
+            <span>Enviament en 48 h</span>
+
+            <span>Canvis gratuïts</span>
+
+            <span>Pagament segur</span>
+
+        </div>
+
+    </div>
+
+
+
+    <footer>
+
+        © 2026 Roba Urbana · Web de pràctica
+
+    </footer>
+
+</body>
+
+</html>

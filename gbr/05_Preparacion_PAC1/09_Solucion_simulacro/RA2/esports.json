@@ -1,0 +1,66 @@
+{
+  "equip": [
+    {
+      "nom": "Futbol",
+      "imatge": "imatges/futbol.svg",
+      "jugadors": 11,
+      "descripcio": "Esport en què dos equips intenten marcar gols."
+    },
+    {
+      "nom": "Bàsquet",
+      "imatge": "imatges/basquet.svg",
+      "jugadors": 5,
+      "descripcio": "Esport en què cal encistellar la pilota."
+    },
+    {
+      "nom": "Voleibol",
+      "imatge": "imatges/voleibol.svg",
+      "jugadors": 6,
+      "descripcio": "Esport amb una xarxa que separa els equips."
+    },
+    {
+      "nom": "Handbol",
+      "imatge": "imatges/handbol.svg",
+      "jugadors": 7,
+      "descripcio": "Esport en què es llança la pilota amb les mans."
+    },
+    {
+      "nom": "Rugbi",
+      "imatge": "imatges/rugbi.svg",
+      "jugadors": 15,
+      "descripcio": "Esport amb pilota ovalada i joc de contacte."
+    },
+    {
+      "nom": "Hoquei sobre herba",
+      "imatge": "imatges/hoquei.svg",
+      "jugadors": 11,
+      "descripcio": "Esport en què es fa servir un estic."
+    }
+  ],
+  "individual": [
+    {
+      "nom": "Tennis",
+      "imatge": "imatges/tennis.svg",
+      "material": "Raqueta",
+      "descripcio": "Esport de raqueta que es pot jugar individualment."
+    },
+    {
+      "nom": "Natació",
+      "imatge": "imatges/natacio.svg",
+      "material": "Piscina",
+      "descripcio": "Competició aquàtica en diferents estils."
+    },
+    {
+      "nom": "Atletisme",
+      "imatge": "imatges/atletisme.svg",
+      "material": "Pista",
+      "descripcio": "Inclou curses, salts i llançaments."
+    },
+    {
+      "nom": "Ciclisme",
+      "imatge": "imatges/ciclisme.svg",
+      "material": "Bicicleta",
+      "descripcio": "Esport de resistència sobre dues rodes."
+    }
+  ]
+}
