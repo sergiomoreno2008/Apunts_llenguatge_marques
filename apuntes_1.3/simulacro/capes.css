@@ -22,8 +22,8 @@ body {
     max-width: 760px;
     padding: 36px 40px;
     border-radius: 16px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 
-                0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06),
+        0 8px 10px -6px rgba(0, 0, 0, 0.04);
     border: 1px solid #e2e8f0;
 }
 
@@ -51,7 +51,8 @@ body {
     color: #64748b;
     padding: 10px 16px 12px 16px;
     border-bottom: 3px solid transparent;
-    margin-bottom: -2px; /* Superpone el borde activo sobre la línea gris */
+    margin-bottom: -2px;
+    /* Superpone el borde activo sobre la línea gris */
     border-radius: 8px 8px 0 0;
     transition: all 0.2s ease;
     user-select: none;
@@ -63,10 +64,10 @@ body {
 }
 
 /* Comprovació 4: El títol seleccionat canvia de color amb :checked */
-#c1:checked ~ .capcalera-titols label[for="c1"],
-#c2:checked ~ .capcalera-titols label[for="c2"],
-#c3:checked ~ .capcalera-titols label[for="c3"],
-#c4:checked ~ .capcalera-titols label[for="c4"] {
+#c1:checked~.capcalera-titols label[for="c1"],
+#c2:checked~.capcalera-titols label[for="c2"],
+#c3:checked~.capcalera-titols label[for="c3"],
+#c4:checked~.capcalera-titols label[for="c4"] {
     color: #b34737;
     border-bottom-color: #b34737;
     background-color: #fff5f3;
@@ -83,10 +84,10 @@ body {
 }
 
 /* Comprovació 3 i 5: Mostrar només la capa seleccionada + aparició progressiva */
-#c1:checked ~ .capa-1,
-#c2:checked ~ .capa-2,
-#c3:checked ~ .capa-3,
-#c4:checked ~ .capa-4 {
+#c1:checked~.capa-1,
+#c2:checked~.capa-2,
+#c3:checked~.capa-3,
+#c4:checked~.capa-4 {
     display: block;
     animation: apareixerProgressiu 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -147,6 +148,7 @@ body {
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
